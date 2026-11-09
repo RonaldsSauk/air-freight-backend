@@ -1,3 +1,55 @@
+# Air Freight Operations Backend
+
+## Challenges & Accomplishments
+
+- Learning and applying a new architecture: As this was our first project using hexagonal architecture, establishing suitable bounded contexts
+  and separating domain logic, application services and infrastructure took considerable time. Within six weeks, we implemented the core backend
+  workflows while applying the architectural patterns introduced throughout the course.
+
+- Defining boundaries and communication: One of our biggest challenges was deciding which types and contracts belonged in the Shared Kernel and
+  which should remain inside a bounded context. We also had to choose between synchronous public APIs, Spring events and RabbitMQ messaging,
+  particularly when coordinating flight delays, loading windows, load finalisation and partner notifications.
+
+- Translating business rules into code: Cargo planning required us to account for weight balance, unit conversion, unloading routes and
+  configurable hard failures versus warnings. Flight operations introduced additional challenges around estimated and actual times, midnight
+  crossings and preserving flight identity.
+
+- Accomplishments: We are particularly proud of connecting schedule processing, cargo booking, load planning and partner-message generation into
+  a coherent backend workflow. We applied Open Host Service and Published Language, separated command and query responsibilities, implemented
+  delay event sourcing and snapshotting, and secured operations through Keycloak and role-based permissions. Automated tests and HTTP checks
+  helped us verify complex business rules and uncover integration problems.
+
+---
+
+## ✅ Finished Features
+
+- [x] Flight schedules received over RabbitMQ automatically create a flight for every operating day, and duplicate schedules are ignored
+- [x] Users can list flights and filter them by date, flight number, departure or arrival airport and status
+- [x] Flight planners can register, correct and remove departure and arrival delays, and estimated times update automatically
+- [x] Every delay change is kept as history, and a flight's delays can be rebuilt from that history
+- [x] Flight planners can record actual departure and arrival times; departure is only allowed once the final load is confirmed
+- [x] Old flights are removed automatically once the configured retention period has passed
+- [x] Cargo bookings received over RabbitMQ are added to the right flight's load, and duplicate bookings are ignored
+- [x] Load planners can view the load and the aircraft floor plan, and place, move or remove ULDs while the loading window is open
+- [x] Load planners can run load checks for lateral balance, blocked offloading routes and cargo left behind
+- [x] Load planners can finalise a load: hard failures block it, and warnings must be confirmed first
+- [x] Partners automatically receive flight lists, estimated and actual movement messages, and cargo position messages over RabbitMQ
+- [x] Admins can change flight and load policy settings (retention, time tolerance, loading window, balance limit, offloading severity)
+- [x] Access is controlled by Keycloak roles (flight planner, load planner, admin)
+- [x] Developers can simulate schedule and cargo feeds through test endpoints
+
+---
+
+## ❌ Unfinished / Planned Features
+
+- [ ] Confirming that the broker actually received each partner message
+- [ ] Holding cargo bookings that arrive before the flight's load is ready
+- [ ] Rescheduling a flight that is delayed by more than twelve hours
+- [ ] Changing the aircraft of an existing flight
+- [ ] Adding new aircraft types without editing the database
+
+---
+
 # Air Freight Operations
 
 Spring Boot backend for flight schedules, delays, actual movement times, cargo bookings, load planning, configurable policy and partner messages. A separate simulator submits schedules and bookings through the same RabbitMQ feeds as external systems.
