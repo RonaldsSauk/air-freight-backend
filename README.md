@@ -1,4 +1,38 @@
-# Air Freight Operations Backend
+# Air Freight Operations – Backend
+
+**Spring Boot backend for an air-cargo operations platform:** flight schedules, delays and movement times, cargo bookings, load planning with safety checks, and automatic partner messaging — split into modules with hexagonal architecture and connected through events and RabbitMQ.
+
+➡️ **Frontend:** [air-freight-frontend](https://github.com/RonaldsSauk/air-freight-frontend) (React, TypeScript, MUI)
+
+![Java](https://img.shields.io/badge/Java_25-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=flat&logo=springboot&logoColor=white)
+![Spring Modulith](https://img.shields.io/badge/Spring_Modulith-6DB33F?style=flat&logo=spring&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat&logo=rabbitmq&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?style=flat&logo=keycloak&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![JUnit](https://img.shields.io/badge/JUnit-25A162?style=flat&logo=junit5&logoColor=white)
+
+![Load planning demo](docs/load-planning-demo.gif)
+
+## Highlights
+
+- **Hexagonal architecture + DDD** with three bounded contexts (Flight Operations, Load Planning, Partner Messaging) as Spring Modulith modules, each owning its own database schema
+- **Event-driven:** schedules and cargo bookings arrive over RabbitMQ (with retries and dead-letter queues); modules talk through Spring events and a published API (Open Host Service / Published Language)
+- **Delay event sourcing with snapshots** (snapshot every 10 events) and CQRS-style separation of commands and queries
+- **Load planning rules:** ULD placement on the aircraft deck, lateral balance, offloading routes, cargo-left-behind checks, configurable hard failures vs. warnings
+- **Security:** stateless OAuth2 resource server with Keycloak roles (flight planner, load planner, admin)
+- **Tests:** JUnit, Mockito, AssertJ and Awaitility, plus IntelliJ HTTP files for the full workflow; OpenAPI spec in [docs/openapi.yaml](docs/openapi.yaml)
+
+![Final load with checks](docs/load-plan-final.png)
+
+## Team
+
+Built by **Ronalds Saukums** and **Paweł Ryfiak** (2-person team) for the Programming 6 course at Karel de Grote University of Applied Sciences and Arts, Antwerp.
+
+**My contributions:** the Load Planning bounded context — ULD placement, load checks and load finalisation.
+
+---
 
 ## Challenges & Accomplishments
 
